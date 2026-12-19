@@ -935,7 +935,7 @@ function openLesson(id,from){
   openId=id;if(from)returnFocus=from;
   const cr=$("#sCrumb");cr.textContent="";
   cr.appendChild(el("b",{text:"單元 "+String(l.unit.idx+1).padStart(2,"0")}));cr.appendChild(el("span",{text:`${l.unit.name}・第 ${l.no} 堂`}));
-  cr.appendChild(el("span",{class:"badge"+(l.kind==="影片"?" badge-primary":""),text:`${l.platform}${l.kind}`}));
+  cr.appendChild(el("span",{class:"badge"+(l.kind==="影片"?" badge-primary":""),text:l.embed&&l.embed.photo?l.platform:`${l.platform}${l.kind}`}));
   $("#sTitle").textContent=l.known?l.title:`${l.platform}${l.kind}（未命名）`;
   stopped=false;forceLoad=false;renderPlayer(l);updateCtl(l);
   const a=$("#sOpen");a.href=l.src;a.textContent="";a.appendChild(ic("ext"));a.appendChild(document.createTextNode(l.embed&&l.embed.photo?"打開原圖":`在 ${l.platform} 打開原文`));
